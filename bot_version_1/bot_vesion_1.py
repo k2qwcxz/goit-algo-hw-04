@@ -4,11 +4,17 @@ def parse_input(user_input):
     return cmd, args
 
 def add_contact(args, contacts):
+    if len(args) != 2:
+        return "Error: Invalid number of arguments for 'add' command. Use: add [name] [phone]"
+    
     name, phone = args
     contacts[name] = phone
     return "Contact added."
 
 def change_contact(args, contacts):
+    if len(args) != 2:
+        return "Error: Invalid number of arguments for 'change' command. Use: change [name] [phone]"
+    
     name, phone = args
     if name in contacts:
         contacts[name] = phone
@@ -17,6 +23,9 @@ def change_contact(args, contacts):
         return f"Error: Contact '{name}' not found."
 
 def show_phone(args, contacts):
+    if len(args) != 1:
+        return "Error: Invalid number of arguments for 'phone' command. Use: phone [name]"
+    
     name = args[0]
     if name in contacts:
         return contacts[name]
@@ -34,33 +43,24 @@ def show_all_contacts(contacts):
 
 def main():
     contacts = {}
-    print ("Welcome to the Contact Bot!")
+    print("Welcome to the Contact Bot!")
     
     while True:
-        user_input = input("enter comand:")
-        comand, args = parse_input(user_input)
+        user_input = input("enter command: ")
+        command, args = parse_input(user_input)
         
-        if comand in ["close", "exit", "good bye"]:
+        if command in ["close", "exit", "good bye"]:
             print("Good bye!")
             break
-        elif comand == "hello":
+        elif command == "hello":
             print("How can I help you?")
-        elif comand == "add":
-            if len(args) ==2:
-                print(add_contact(args, contacts))
-            else:
-                print("Error: Invalid number of arguments for 'add' command.(add [name] [phone])")
-        elif comand == "change":
-            if len(args) == 2:
-                print(change_contact(args, contacts))
-            else:
-                print("Error: Invalid number of arguments for 'change' command.(change [name] [phone])")
-        elif comand == "phone":
-            if len(args) == 1:
-                print(show_phone(args, contacts))
-            else:
-                print("Error: Invalid number of arguments for 'phone' command.(phone [name])")
-        elif comand == "all":
+        elif command == "add":
+            print(add_contact(args, contacts))
+        elif command == "change":
+            print(change_contact(args, contacts))
+        elif command == "phone":
+            print(show_phone(args, contacts))
+        elif command == "all":
             print(show_all_contacts(contacts))
         else: 
             print("Error: Unknown command.")
